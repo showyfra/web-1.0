@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Metropolitan Gym - El mejor gimnasio de Nezahualcóyotl</title>
+    <meta name="description" content="Metropolitan Gym, el mejor gimnasio en Nezahualcóyotl. Equipamiento de primera, entrenadores certificados y ambiente motivador." />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #0b0b0b;
+            color: #f0f0f0;
+            line-height: 1.6;
+            padding-top: 70px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #141414;
+            border-radius: 28px;
+            padding: 30px 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
+            border: 1px solid #2a2a2a;
+            margin-bottom: 30px;
+        }
+
+        /* ===== NAVBAR FIJA ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(11, 11, 11, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 12px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #2a2a2a;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .navbar .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .navbar .logo i {
+            -webkit-text-fill-color: #f39c12;
+            margin-right: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: 0.3s;
+            padding: 4px 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links a:hover {
+            color: #f39c12;
+            border-bottom-color: #f39c12;
+        }
+
+        .nav-links a i {
+            margin-right: 5px;
+            color: #f39c12;
+        }
+
+        /* ===== TIPOGRAFÍA ===== */
+        h1,
+        h2,
+        h3 {
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        h2 i {
+            color: #f39c12;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #2a2a2a;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #bbb;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .section-divider {
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #f39c12, transparent);
+            margin: 35px 0;
+            opacity: 0.3;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .hero-left h1 {
+            font-size: 2.6rem;
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-left .rating {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 6px;
+            flex-wrap: wrap;
+        }
+
+        .stars {
+            color: #f1c40f;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+        }
+
+        .badge-gym {
+            background: #1e1e1e;
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            border: 1px solid #333;
+            color: #ccc;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #444;
+            color: #ddd;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-outline i {
+            color: #f39c12;
+        }
+
+        .btn-outline:hover {
+            background: #222;
+            border-color: #f39c12;
+            transform: translateY(-2px);
+        }
+
+        /* ===== BOTÓN PRINCIPAL ===== */
+        .btn-primary {
+            background: #f39c12;
+            border: none;
+            color: #0b0b0b;
+            font-weight: 700;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #e67e22;
+            transform: scale(1.03);
+            box-shadow: 0 8px 25px rgba(243, 156, 18, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #f39c12;
+            color: #f39c12;
+            font-weight: 700;
+            padding: 10px 28px;
+            border-radius: 50px;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #f39c12;
+            color: #0b0b0b;
+            transform: scale(1.03);
+        }
+
+        /* ===== INFO GRID ===== */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px 35px;
+            background: #1a1a1a;
+            padding: 22px 25px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border-left: 4px solid #f39c12;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .info-item i {
+            color: #f39c12;
+            font-size: 1.2rem;
+            width: 24px;
+            margin-top: 4px;
+        }
+
+        .info-item .label {
+            font-weight: 300;
+            color: #aaa;
+            font-size: 0.8rem;
+            display: block;
+        }
+
+        .info-item .value {
+            font-weight: 600;
+        }
+
+        .info-item .open {
+            color: #2ecc71;
+        }
+
+        .info-actions {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px 30px;
+            border-top: 1px solid #2a2a2a;
+            padding-top: 18px;
+            margin-top: 6px;
+        }
+
+        .info-actions a {
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #ddd;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .info-actions a i {
+            color: #f39c12;
+            width: 20px;
+        }
+
+        .info-actions a:hover {
+            color: #fff;
+        }
+
+        /* ===== CONTADOR ===== */
+        .counter-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            background: #1a1a1a;
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .counter-item .number {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #f39c12;
+        }
+
+        .counter-item .label {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* ===== SOBRE NOSOTROS ===== */
+        .about-section {
+            background: #1a1a1a;
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 15px;
+        }
+
+        .about-grid .feature {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .about-grid .feature i {
+            font-size: 1.8rem;
+            color: #f39c12;
+            min-width: 40px;
+            margin-top: 4px;
+        }
+
+        .about-grid .feature h4 {
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+
+        .about-grid .feature p {
+            color: #aaa;
+            font-size: 0.95rem;
+        }
+
+        /* ===== SERVICIOS / CLASES ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 10px;
+        }
+
+        .service-card {
+            background: #1a1a1a;
+            padding: 25px 20px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid #252525;
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            border-color: #f39c12;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(243, 156, 18, 0.1);
+        }
+
+        .service-card i {
+            font-size: 2.8rem;
+            color: #f39c12;
+            margin-bottom: 12px;
+        }
+
+        .service-card h4 {
+            font-size: 1.1rem;
+        }
+
+        .service-card p {
+            color: #aaa;
+            font-size: 0.85rem;
+            margin-top: 4px;
+        }
+
+        /* ===== PRECIOS / PLANES ===== */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .pricing-card {
+            background: #1a1a1a;
+            padding: 25px 20px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid #252525;
+            transition: 0.3s;
+        }
+
+        .pricing-card:hover {
+            border-color: #f39c12;
+            transform: translateY(-5px);
+        }
+
+        .pricing-card.popular {
+            border-color: #f39c12;
+            position: relative;
+        }
+
+        .pricing-card.popular::before {
+            content: "MÁS POPULAR";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #f39c12;
+            color: #0b0b0b;
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 4px 16px;
+            border-radius: 30px;
+            letter-spacing: 1px;
+        }
+
+        .pricing-card .price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #f39c12;
+            margin: 10px 0;
+        }
+
+        .pricing-card .price span {
+            font-size: 1rem;
+            color: #aaa;
+            font-weight: 400;
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            text-align: left;
+            margin: 15px 0;
+            padding: 0;
+        }
+
+        .pricing-card ul li {
+            padding: 6px 0;
+            color: #ccc;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pricing-card ul li i {
+            color: #2ecc71;
+        }
+
+        /* ===== HORAS PUNTA ===== */
+        .peak-hours {
+            background: #1a1a1a;
+            border-radius: 20px;
+            padding: 20px 25px;
+            margin-bottom: 30px;
+        }
+
+        .peak-bar {
+            display: flex;
+            align-items: flex-end;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .peak-item {
+            flex: 1 0 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .peak-item .bar {
+            width: 100%;
+            max-width: 44px;
+            height: 80px;
+            background: #2a2a2a;
+            border-radius: 12px 12px 6px 6px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .peak-item .bar .fill {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(180deg, #f39c12, #e67e22);
+            border-radius: 12px 12px 6px 6px;
+            transition: height 0.8s ease;
+        }
+
+        .peak-item .time {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #aaa;
+        }
+
+        /* ===== FOTOS ===== */
+        .photos {
+            margin-bottom: 30px;
+        }
+
+        .photos-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 14px;
+            margin-top: 10px;
+        }
+
+        .photo-card {
+            aspect-ratio: 1 / 1;
+            background: #222;
+            border-radius: 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+            font-size: 2.8rem;
+            border: 2px dashed #333;
+            transition: 0.3s;
+            min-height: 130px;
+            cursor: pointer;
+        }
+
+        .photo-card:hover {
+            border-color: #f39c12;
+            color: #f39c12;
+        }
+
+        .photo-card i {
+            font-size: 2.8rem;
+            color: #444;
+        }
+
+        .photo-card span {
+            font-size: 0.7rem;
+            margin-top: 6px;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .photo-card.owner {
+            border: 2px solid #f39c12;
+            background: #1e1e1e;
+        }
+
+        .photo-card.owner i {
+            color: #f39c12;
+        }
+
+        .photo-card.add-photo {
+            background: transparent;
+            border: 2px dashed #444;
+            color: #888;
+            cursor: pointer;
+        }
+
+        .photo-card.add-photo:hover {
+            border-color: #f39c12;
+            color: #f39c12;
+        }
+
+        /* ===== RESEÑAS ===== */
+        .review-summary {
+            background: #1a1a1a;
+            border-radius: 20px;
+            padding: 22px 25px;
+            margin-bottom: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 30px 50px;
+        }
+
+        .review-big {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .review-big .number {
+            font-size: 3.8rem;
+            font-weight: 800;
+            color: #f39c12;
+            line-height: 1;
+        }
+
+        .review-big .stars-big {
+            font-size: 1.8rem;
+            color: #f1c40f;
+            letter-spacing: 3px;
+        }
+        .review-big .total {
+            color: #aaa;
+            font-size: 0.95rem;
+        }
+
+        .review-bars {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .bar-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            color: #ccc;
+        }
+
+        .bar-row .bar-bg {
+            flex: 1;
+            height: 6px;
+            background: #2a2a2a;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .bar-row .bar-bg .bar-fill {
+            height: 100%;
+            background: #f39c12;
+            border-radius: 10px;
+        }
+
+        .review-quotes {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .review-quotes blockquote {
+            font-style: italic;
+            color: #ccc;
+            font-size: 0.95rem;
+            border-left: 3px solid #f39c12;
+            padding-left: 14px;
+        }
+
+        .btn-write {
+            background: #f39c12;
+            border: none;
+            color: #0b0b0b;
+            font-weight: 700;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-write:hover {
+            background: #e67e22;
+            transform: scale(1.02);
+        }
+
+        /* ===== LISTA DE RESEÑAS ===== */
+        .reviews-list {
+            margin-bottom: 30px;
+        }
+
+        .review-card {
+            background: #1a1a1a;
+            padding: 20px 22px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+            border: 1px solid #252525;
+            transition: 0.3s;
+        }
+
+        .review-card:hover {
+            border-color: #f39c12;
+        }
+
+        .review-card .review-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .review-card .review-name {
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        .review-card .review-name .badge-local {
+            font-weight: 400;
+            font-size: 0.7rem;
+            background: #2a2a2a;
+            padding: 2px 12px;
+            border-radius: 30px;
+            color: #aaa;
+            margin-left: 8px;
+        }
+
+        .review-card .review-stars {
+            color: #f1c40f;
+            letter-spacing: 2px;
+            font-size: 1rem;
+        }
+
+        .review-card .review-date {
+            color: #777;
+            font-size: 0.8rem;
+        }
+
+        .review-card .review-text {
+            color: #ccc;
+            margin: 8px 0 10px;
+            font-size: 0.95rem;
+        }
+
+        .review-card .review-actions {
+            display: flex;
+            gap: 20px;
+            color: #777;
+            font-size: 0.85rem;
+        }
+
+        .review-card .review-actions span {
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .review-card .review-actions span:hover {
+            color: #f39c12;
+        }
+
+        .btn-more-reviews {
+            background: transparent;
+            border: 1px solid #333;
+            color: #ddd;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .btn-more-reviews:hover {
+            background: #222;
+            border-color: #f39c12;
+        }
+
+        /* ===== FORMULARIO ===== */
+        .contact-section {
+            background: #1a1a1a;
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px 16px;
+            margin-bottom: 14px;
+            background: #0b0b0b;
+            border: 1px solid #333;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1rem;
+            transition: 0.3s;
+            font-family: inherit;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #f39c12;
+            box-shadow: 0 0 0 3px rgba(243, 156, 18, 0.2);
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .contact-info .info-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .contact-info .info-item i {
+            color: #f39c12;
+            font-size: 1.4rem;
+            width: 30px;
+        }
+
+        .contact-info .info-item span {
+            color: #ccc;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: #0b0b0b;
+            border-top: 1px solid #2a2a2a;
+            padding: 30px 25px;
+            border-radius: 0 0 28px 28px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer .social {
+            display: flex;
+            gap: 15px;
+        }
+
+        .footer .social a {
+            color: #888;
+            font-size: 1.5rem;
+            transition: 0.3s;
+        }
+
+        .footer .social a:hover {
+            color: #f39c12;
+            transform: translateY(-3px);
+        }
+
+        .footer p {
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        .footer .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer .footer-links a {
+            color: #888;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: 0.3s;
+        }
+
+        .footer .footer-links a:hover {
+            color: #f39c12;
+        }
+
+        /* ===== WHATSAPP FLOTANTE ===== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 999;
+            background: #25d366;
+            color: #fff;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.4);
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 40px rgba(37, 211, 102, 0.6);
+        }
+
+        /* ===== TOAST / NOTIFICACIÓN ===== */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            right: 25px;
+            background: #1a1a1a;
+            border: 1px solid #f39c12;
+            padding: 16px 24px;
+            border-radius: 16px;
+            color: #fff;
+            font-weight: 600;
+            display: none;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+            z-index: 1001;
+            animation: slideUp 0.4s ease;
+        }
+
+        .toast i {
+            color: #2ecc71;
+            font-size: 1.4rem;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            body {
+                padding-top: 120px;
+            }
+
+            .navbar {
+                flex-direction: column;
+                align-items: center;
+                padding: 10px 15px;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 0.75rem;
+            }
+
+            .container {
+                padding: 18px 14px;
+                border-radius: 18px;
+            }
+
+            .hero-left h1 {
+                font-size: 2rem;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .review-summary {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .review-big {
+                justify-content: center;
+            }
+
+            .peak-bar {
+                justify-content: center;
+            }
+
+            .photo-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero {
+                flex-direction: column;
+            }
+
+            .hero-actions {
+                width: 100%;
+            }
+
+            .footer {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .photo-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .review-card .review-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-write {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                font-size: 1.8rem;
+                bottom: 15px;
+                right: 15px;
+            }
+
+            .counter-section {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="logo"><i class="fas fa-dumbbell"></i>Metropolitan Gym</div>
+        <ul class="nav-links">
+            <li><a href="#inicio"><i class="fas fa-home"></i>Inicio</a></li>
+            <li><a href="#servicios"><i class="fas fa-bolt"></i>Servicios</a></li>
+            <li><a href="#precios"><i class="fas fa-tag"></i>Precios</a></li>
+            <li><a href="#reseñas"><i class="fas fa-star"></i>Reseñas</a></li>
+            <li><a href="#contacto"><i class="fas fa-envelope"></i>Contacto</a></li>
+        </ul>
+    </nav>
+
+    <!-- ===== WHATSAPP FLOTANTE ===== -->
+    <a href="https://wa.me/525512345678?text=Hola%20Metropolitan%20Gym%2C%20quisiera%20informaci%C3%B3n" target="_blank" class="whatsapp-float" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- ===== TOAST ===== -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">¡Mensaje enviado con éxito!</span>
+    </div>
+
+    <!-- ===== CONTENIDO PRINCIPAL ===== -->
+    <div class="container" id="inicio">
+
+        <!-- ===== HERO ===== -->
+        <div class="hero">
+            <div class="hero-left">
+                <h1>Metropolitan Gym</h1>
+                <div class="rating">
+                    <span class="stars">★★★★<span style="color:#888;">☆</span></span>
+                    <span style="font-weight:700; font-size:1.4rem;">4.8</span>
+                    <span style="color:#999;">(156)</span>
+                    <span class="badge-gym"><i class="fas fa-dumbbell" style="color:#f39c12; margin-right:6px;"></i>Gimnasio</span>
+                </div>
+                <p style="color:#aaa; margin-top:12px; max-width:500px;">
+                    <i class="fas fa-check-circle" style="color:#2ecc71;"></i> El mejor gimnasio de Nezahualcóyotl con equipamiento de primera y entrenadores certificados.
+                </p>
+                <div style="margin-top:15px; display:flex; gap:12px; flex-wrap:wrap;">
+                    <a href="#contacto" class="btn-primary"><i class="fas fa-calendar-check"></i> Prueba gratis</a>
+                    <a href="#servicios" class="btn-secondary"><i class="fas fa-info-circle"></i> Conoce más</a>
+                </div>
+            </div>
+            <div class="hero-actions">
+                <button class="btn-outline" onclick="showToast('📍 Abriendo Google Maps...')"><i class="fas fa-directions"></i> Cómo llegar</button>
+                <button class="btn-outline" onclick="showToast('⭐ Guardado en favoritos')"><i class="fas fa-bookmark"></i> Guardar</button>
+                <button class="btn-outline" onclick="showToast('📱 Enviando al teléfono...')"><i class="fas fa-phone"></i> Enviar al teléfono</button>
+                <button class="btn-outline" onclick="showToast('🔗 Enlace copiado al portapapeles')"><i class="fas fa-share-alt"></i> Compartir</button>
+            </div>
+        </div>
+
+        <!-- ===== CONTADOR ===== -->
+        <div class="counter-section">
+            <div class="counter-item">
+                <div class="number" id="countMembers">1,200+</div>
+                <div class="label">Miembros activos</div>
+            </div>
+            <div class="counter-item">
+                <div class="number" id="countClasses">45+</div>
+                <div class="label">Clases semanales</div>
+            </div>
+            <div class="counter-item">
+                <div class="number" id="countTrainers">12</div>
+                <div class="label">Entrenadores certificados</div>
+            </div>
+            <div class="counter-item">
+                <div class="number" id="countMachines">80+</div>
+                <div class="label">Máquinas de calidad</div>
+            </div>
+        </div>
+
+        <!-- ===== INFO GRID ===== -->
+        <div class="info-grid">
+            <div class="info-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <div>
+                    <span class="label">Dirección</span>
+                    <span class="value">Tacubaya 21, Metropolitana 3ra Secc, 57750 Cdad. Nezahualcóyotl, Méx.</span>
+                </div>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-clock"></i>
+                <div>
+                    <span class="label">Horario</span>
+                    <span class="value open"><i class="fas fa-circle" style="font-size:0.6rem; vertical-align:middle;"></i> Abierto · Cierra a las 10 p.m.</span>
+                </div>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-location-arrow"></i>
+                <div>
+                    <span class="label">Código Plus</span>
+                    <span class="value">9XQJ+J2 Cdad. Nezahualcóyotl, Estado de México</span>
+                </div>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-phone"></i>
+                <div>
+                    <span class="label">Teléfono</span>
+                    <span class="value">55 1234 5678</span>
+                </div>
+            </div>
+            <div class="info-actions">
+                <a onclick="showToast('📍 Abriendo ubicación en Google Maps')"><i class="fas fa-exclamation-triangle"></i> Sugerir un cambio</a>
+                <a onclick="showToast('📞 Número agregado')"><i class="fas fa-plus-circle"></i> Añadir número de teléfono del sitio</a>
+                <a onclick="showToast('🌐 Sitio web agregado')"><i class="fas fa-globe"></i> Añadir sitio web</a>
+            </div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ===== SOBRE NOSOTROS ===== -->
+        <div class="about-section" id="nosotros">
+            <h2><i class="fas fa-info-circle"></i> Sobre Metropolitan Gym</h2>
+            <p style="color:#aaa; margin-bottom:15px; font-size:1.05rem;">
+                En Metropolitan Gym nos apasiona ayudarte a alcanzar tus metas fitness. Contamos con instalaciones de primer nivel, equipamiento de última generación y un equipo de entrenadores certificados que te guiarán en cada paso.
+            </p>
+            <div class="about-grid">
+                <div class="feature">
+                    <i class="fas fa-medal"></i>
+                    <div>
+                        <h4>Calidad y Excelencia</h4>
+                        <p>Equipamiento profesional y mantenimiento constante para tu seguridad y comodidad.</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-users"></i>
+                    <div>
+                        <h4>Comunidad Motivadora</h4>
+                        <p>Un ambiente positivo y lleno de energía donde todos se apoyan para lograr sus objetivos.</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-chart-line"></i>
+                    <div>
+                        <h4>Resultados Garantizados</h4>
+                        <p>Planes personalizados y seguimiento constante para que veas progresos desde el primer mes.</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-heartbeat"></i>
+                    <div>
+                        <h4>Salud Integral</h4>
+                        <p>No solo entrenamos tu cuerpo, también cuidamos tu bienestar emocional con clases de yoga y meditación.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ===== SERVICIOS ===== -->
+        <div id="servicios">
+            <h2><i class="fas fa-bolt"></i> Nuestros Servicios</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-dumbbell"></i>
+                    <h4>Pesas y Máquinas</h4>
+                    <p>Equipamiento de última generación para todos los grupos musculares.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-heart"></i>
+                    <h4>Cardio Avanzado</h4>
+                    <p>Máquinas de cardio con monitores y programas personalizados.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-user-tie"></i>
+                    <h4>Entrenamiento Personal</h4>
+                    <p>Coach certificado que te guiará 1 a 1 para maximizar tus resultados.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-yoga"></i>
+                    <h4>Yoga y Pilates</h4>
+                    <p>Clases para mejorar flexibilidad, equilibrio y reducir el estrés.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-fist-raised"></i>
+                    <h4>CrossFit</h4>
+                    <p>Entrenamientos funcionales de alta intensidad para todos los niveles.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-apple-alt"></i>
+                    <h4>Nutrición</h4>
+                    <p>Asesoría nutricional para complementar tu entrenamiento y alcanzar tus metas.</p>
+                </div>
+            </div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ===== PRECIOS ===== -->
+        <div id="precios">
+            <h2><i class="fas fa-tag"></i> Planes y Precios</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h4>Básico</h4>
+                    <div class="price">$199 <span>/mes</span></div>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Acceso a pesas y cardio</li>
+                        <li><i class="fas fa-check"></i> Horario de 6am a 10pm</li>
+                        <li><i class="fas fa-check"></i> Vestidores y regaderas</li>
+                        <li><i class="fas fa-times" style="color:#e74c3c;"></i> Entrenador personal</li>
+                        <li><i class="fas fa-times" style="color:#e74c3c;"></i> Clases grupales</li>
+                    </ul>
+                    <button class="btn-primary" style="width:100%; justify-content:center;" onclick="showToast('✅ Plan Básico seleccionado. Contáctanos para inscribirte.')">
+                        <i class="fas fa-shopping-cart"></i> Inscribirme
+                    </button>
+                </div>
+
+                <div class="pricing-card popular">
+                    <h4>Premium</h4>
+                    <div class="price">$399 <span>/mes</span></div>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Todo lo del plan Básico</li>
+                        <li><i class="fas fa-check"></i> Entrenador personal 2x semana</li>
+                        <li><i class="fas fa-check"></i> Clases grupales ilimitadas</li>
+                        <li><i class="fas fa-check"></i> Asesoría nutricional</li>
+                        <li><i class="fas fa-check"></i> Toalla y lockers gratis</li>
+                    </ul>
+                    <button class="btn-primary" style="width:100%; justify-content:center;" onclick="showToast('⭐ Plan Premium seleccionado. ¡Excelente elección! Contáctanos para inscribirte.')">
+                        <i class="fas fa-shopping-cart"></i> Inscribirme
+                    </button>
+                </div>
+
+                <div class="pricing-card">
+                    <h4>Anual</h4>
+                    <div class="price">$3,999 <span>/año</span></div>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Todo lo del plan Premium</li>
+                        <li><i class="fas fa-check"></i> 2 meses gratis</li>
+                        <li><i class="fas fa-check"></i> Camiseta y botella exclusiva</li>
+                        <li><i class="fas fa-check"></i> Evaluación física mensual</li>
+                        <li><i class="fas fa-check"></i> Acceso a eventos especiales</li>
+                    </ul>
+                    <button class="btn-primary" style="width:100%; justify-content:center;" onclick="showToast('🔥 Plan Anual seleccionado. ¡Ahorra más! Contáctanos para inscribirte.')">
+                        <i class="fas fa-shopping-cart"></i> Inscribirme
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ===== HORAS PUNTA ===== -->
+        <div class="peak-hours">
+            <h2><i class="fas fa-chart-line"></i> Horas de mayor afluencia</h2>
+            <p style="color:#999; margin-bottom:10px;">Basado en la asistencia de nuestros miembros. ¡Ven en horas más tranquilas para entrenar sin esperas!</p>
+            <div class="peak-bar">
+                <div class="peak-item">
+                    <div class="bar"><div class="fill" style="height:20%;"></div></div>
+                    <span class="time">6a.m.</span>
+                </div>
+                <div class="peak-item">
+                    <div class="bar"><div class="fill" style="height:40%;"></div></div>
+                    <span class="time">9a.m.</span>
+                </div>
+                <div class="peak-item">
+                    <div class="bar"><div class="fill" style="height:65%;"></div></div>
+                    <span class="time">12p.m.</span>
+                </div>
+                <div class="peak-item">
+                    <div class="bar"><div class="fill" style="height:85%;"></div></div>
+                    <span class="time">3p.m.</span>
+                </div>
+                <div class="peak-item">
+                    <div class="bar"><div class="fill" style="height:75%;"></div></div>
+                    <span class="time">6p.m.</span>
+                </div>
+                <div class="peak-item">
+                    <div class="bar"><div class="fill" style="height:30%;"></div></div>
+                    <span class="time">9p.m.</span>
+                </div>
+            </div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ===== FOTOS ===== -->
+        <div class="photos">
+            <div class="photos-header">
+                <h2><i class="fas fa-camera"></i> Fotos y vídeos</h2>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <span class="tag" style="background:#f39c12; color:#0b0b0b;">Todas</span>
+                    <span class="tag">Gimnasio</span>
+                    <span class="tag">Del propietario</span>
+                    <span class="tag">Street View</span>
+                </div>
+            </div>
+            <div class="photo-grid">
+                <div class="photo-card owner" onclick="showToast('📸 Área de pesas')"><i class="fas fa-dumbbell"></i><span>Pesas</span></div>
+                <div class="photo-card owner" onclick="showToast('📸 Sala de cardio')"><i class="fas fa-running"></i><span>Cardio</span></div>
+                <div class="photo-card" onclick="showToast('📸 Clase de yoga')"><i class="fas fa-yoga"></i><span>Yoga</span></div>
+                <div class="photo-card" onclick="showToast('📸 Entrenamiento funcional')"><i class="fas fa-fist-raised"></i><span>CrossFit</span></div>
+                <div class="photo-card" onclick="showToast('📸 Vestidores')"><i class="fas fa-shower"></i><span>Vestidores</span></div>
+                <div class="photo-card add-photo" onclick="showToast('📷 Abriendo selector de fotos...')"><i class="fas fa-plus-circle"></i><span>Añadir fotos</span></div>
+            </div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ===== RESEÑAS ===== -->
+        <div id="reseñas">
+            <h2><i class="fas fa-star"></i> Reseñas</h2>
+
+            <!-- Resumen -->
+            <div class="review-summary">
+                <div class="review-big">
+                    <span class="number">4.8</span>
+                    <div>
+                        <div class="stars-big">★★★★<span style="color:#555;">★</span></div>
+                        <span class="total">156 reseñas</span>
+                    </div>
+                </div>
+
+                <div class="review-bars">
+                    <div class="bar-row"><span>5</span> <div class="bar-bg"><div class="bar-fill" style="width:82%;"></div></div> <span>82%</span></div>
+                    <div class="bar-row"><span>4</span> <div class="bar-bg"><div class="bar-fill" style="width:12%;"></div></div> <span>12%</span></div>
+                    <div class="bar-row"><span>3</span> <div class="bar-bg"><div class="bar-fill" style="width:4%;"></div></div> <span>4%</span></div>
+                    <div class="bar-row"><span>2</span> <div class="bar-bg"><div class="bar-fill" style="width:1.5%;"></div></div> <span>1.5%</span></div>
+                    <div class="bar-row"><span>1</span> <div class="bar-bg"><div class="bar-fill" style="width:0.5%;"></div></div> <span>0.5%</span></div>
+                </div>
+
+                <div class="review-quotes">
+                    <blockquote>“El mejor gym de la zona, instalaciones impecables y personal súper atento”</blockquote>
+                    <blockquote>“Entrenadores excelentes, siempre motivándote para dar lo mejor de ti”</blockquote>
+                    <blockquote>“Equipamiento de primera, nunca hay fila para las máquinas”</blockquote>
+                </div>
+
+                <button class="btn-write" onclick="showToast('✍️ Abriendo formulario para escribir reseña...')"><i class="fas fa-pen"></i> Escribir una reseña</button>
+            </div>
+
+            <!-- Lista de reseñas (TODAS POSITIVAS) -->
+            <div class="reviews-list">
+                <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px;">
+                    <span class="tag">Todas</span>
+                    <span class="tag">máquinas</span>
+                    <span class="tag">instructores</span>
+                    <span class="tag">equipos</span>
+                    <span class="tag">mancuernas</span>
+                    <span class="tag">trabajo</span>
+                </div>
+
+                <!-- Reseña 1 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <span class="review-name">Jhonny Walker <span class="badge-local">2 reseñas</span></span>
+                        <span class="review-stars">★★★★★</span>
+                    </div>
+                    <div class="review-date">Hace 9 meses</div>
+                    <div class="review-text">
+                        Me encanta este lugar, las instalaciones son modernas y el equipo está en excelente estado. La atención de Jenny en recepción siempre es increíble, te recibe con una sonrisa y te hace sentir como en casa. El Coach Ian es un profesional, sus rutinas son desafiantes pero efectivas. ¡100% recomendado!
+                    </div>
+                    <div class="review-actions">
+                        <span onclick="showToast('👍 Te ha gustado esta reseña')"><i class="fas fa-thumbs-up"></i> Me gusta (24)</span>
+                        <span onclick="showToast('🔗 Reseña compartida')"><i class="fas fa-share-alt"></i> Compartir</span>
+                    </div>
+                </div>
+
+                <!-- Reseña 2 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <span class="review-name">María Fernández <span class="badge-local">5 reseñas</span></span>
+                        <span class="review-stars">★★★★★</span>
+                    </div>
+                    <div class="review-date">Hace 8 meses</div>
+                    <div class="review-text">
+                        Metropolitan Gym es simplemente excelente. El ambiente es motivador y las clases grupales son geniales. Los entrenadores siempre están atentos a corregir tu técnica y evitar lesiones. Además, la limpieza es impecable. ¡Llevo 6 meses aquí y no pienso cambiarme!
+                    </div>
+                    <div class="review-actions">
+                        <span onclick="showToast('👍 Te ha gustado esta reseña')"><i class="fas fa-thumbs-up"></i> Me gusta (31)</span>
+                        <span onclick="showToast('🔗 Reseña compartida')"><i class="fas fa-share-alt"></i> Compartir</span>
+                    </div>
+                </div>
+
+                <!-- Reseña 3 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <span class="review-name">Carlos Rodríguez <span class="badge-local">Local Guide · 12 reseñas · 8 fotos</span></span>
+                        <span class="review-stars">★★★★★</span>
+                    </div>
+                    <div class="review-date">Hace 6 meses</div>
+                    <div class="review-text">
+                        Una de las mejores decisiones que he tomado fue inscribirme aquí. El equipo es de primera calidad, hay variedad de máquinas y nunca tienes que esperar demasiado. El coach personalizado te ayuda a alcanzar tus metas más rápido. ¡Super recomendado para todos los niveles!
+                    </div>
+                    <div class="review-actions">
+                        <span onclick="showToast('👍 Te ha gustado esta reseña')"><i class="fas fa-thumbs-up"></i> Me gusta (18)</span>
+                        <span onclick="showToast('🔗 Reseña compartida')"><i class="fas fa-share-alt"></i> Compartir</span>
+                    </div>
+                </div>
+
+                <!-- Reseña 4 (nueva positiva) -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <span class="review-name">Ana Martínez <span class="badge-local">8 reseñas</span></span>
+                        <span class="review-stars">★★★★★</span>
+                    </div>
+                    <div class="review-date">Hace 3 meses</div>
+                    <div class="review-text">
+                        Desde que entré a Metropolitan Gym mi vida cambió. No solo he bajado de peso, sino que he ganado mucha energía y confianza. Los instructores son muy profesionales y siempre están dispuestos a ayudar. Las instalaciones son amplias y bien ventiladas. ¡Totalmente enamorada de este gym!
+                    </div>
+                    <div class="review-actions">
+                        <span onclick="showToast('👍 Te ha gustado esta reseña')"><i class="fas fa-thumbs-up"></i> Me gusta (27)</span>
+                        <span onclick="showToast('🔗 Reseña compartida')"><i class="fas fa-share-alt"></i> Compartir</span>
+                    </div>
+                </div>
+
+                <button class="btn-more-reviews" onclick="showToast('📖 Cargando más reseñas...')"><i class="fas fa-chevron-down"></i> Ver más reseñas (152)</button>
+            </div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ===== CONTACTO / FORMULARIO ===== -->
+        <div id="contacto" class="contact-section">
+            <h2><i class="fas fa-envelope"></i> Contáctanos</h2>
+            <p style="color:#aaa; margin-bottom:20px;">¿Tienes preguntas? ¿Quieres una clase gratis? Escríbenos y te responderemos a la brevedad.</p>
+            <div class="contact-grid">
+                <form class="contact-form" id="contactForm" onsubmit="return handleSubmit(event)">
+                    <input type="text" placeholder="Nombre completo" id="nombre" required />
+                    <input type="email" placeholder="Correo electrónico" id="email" required />
+                    <input type="tel" placeholder="Teléfono (opcional)" id="telefono" />
+                    <select style="width:100%; padding:12px 16px; margin-bottom:14px; background:#0b0b0b; border:1px solid #333; border-radius:12px; color:#fff; font-size:1rem;">
+                        <option value="">¿Qué te interesa?</option>
+                        <option value="inscripcion">Inscripción</option>
+                        <option value="clase_gratis">Clase gratis</option>
+                        <option value="entrenador">Entrenador personal</option>
+                        <option value="nutricion">Asesoría nutricional</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                    <textarea placeholder="Escribe tu mensaje aquí..." id="mensaje" required></textarea>
+                    <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">
+                        <i class="fas fa-paper-plane"></i> Enviar mensaje
+                    </button>
+                </form>
+
+                <div class="contact-info">
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Tacubaya 21, Metropolitana 3ra Secc, 57750 Cdad. Nezahualcóyotl, Méx.</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <span>55 1234 5678</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@metropolitangym.com</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Lunes a Domingo · 6:00 a.m. - 10:00 p.m.</span>
+                    </div>
+                    <div style="margin-top:10px;">
+                        <a href="https://wa.me/525512345678?text=Hola%20Metropolitan%20Gym%2C%20quisiera%20informaci%C3%B3n" target="_blank" class="btn-primary" style="background:#25d366;">
+                            <i class="fab fa-whatsapp"></i> Chatea con nosotros
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== FOOTER ===== -->
+        <div class="footer">
+            <div>
+                <div class="logo" style="font-size:1.3rem;"><i class="fas fa-dumbbell"></i>Metropolitan Gym</div>
+                <p style="color:#666; margin-top:4px;">© 2026 - Tu mejor versión comienza aquí</p>
+            </div>
+            <div class="footer-links">
+                <a href="#inicio">Inicio</a>
+                <a href="#servicios">Servicios</a>
+                <a href="#precios">Precios</a>
+                <a href="#reseñas">Reseñas</a>
+                <a href="#contacto">Contacto</a>
+            </div>
+            <div class="social">
+                <a href="#" onclick="showToast('📱 Visitando Instagram')"><i class="fab fa-instagram"></i></a>
+                <a href="#" onclick="showToast('📱 Visitando Facebook')"><i class="fab fa-facebook"></i></a>
+                <a href="#" onclick="showToast('📱 Visitando YouTube')"><i class="fab fa-youtube"></i></a>
+                <a href="#" onclick="showToast('📱 Visitando TikTok')"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+
+    </div>
+    <!-- fin container -->
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // --- TOAST / NOTIFICACIONES ---
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMessage');
+            toastMsg.textContent = message;
+            toast.style.display = 'flex';
+
+            // Ocultar después de 3 segundos
+            clearTimeout(window.toastTimeout);
+            window.toastTimeout = setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        // --- FORMULARIO ---
+        function handleSubmit(e) {
+            e.preventDefault();
+
+            const nombre = document.getElementById('nombre').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const mensaje = document.getElementById('mensaje').value.trim();
+
+            if (!nombre || !email || !mensaje) {
+                showToast('⚠️ Por favor, llena todos los campos obligatorios.');
+                return false;
+            }
+
+            // Simular envío
+            showToast('✅ ¡Mensaje enviado con éxito! Pronto te contactaremos.');
+            document.getElementById('contactForm').reset();
+
+            // Opcional: redirigir a WhatsApp con los datos
+            // const msg = `Hola, soy ${nombre}. Correo: ${email}. Mensaje: ${mensaje}`;
+            // window.open(`https://wa.me/525512345678?text=${encodeURIComponent(msg)}`, '_blank');
+
+            return false;
+        }
+
+        // --- ANIMACIÓN DE CONTADORES AL CARGAR ---
+        document.addEventListener('DOMContentLoaded', function() {
+            // Solo para efecto visual, ya tenemos los números fijos
+            // Pero podemos animar las barras de horas punta
+            const fills = document.querySelectorAll('.bar .fill');
+            fills.forEach((fill, index) => {
+                const height = fill.style.height;
+                fill.style.height = '0%';
+                setTimeout(() => {
+                    fill.style.height = height;
+                }, 300 + index * 150);
+            });
+
+            // Mostrar toast de bienvenida
+            setTimeout(() => {
+                showToast('💪 ¡Bienvenido a Metropolitan Gym!');
+            }, 800);
+        });
+
+        // --- NAVBAR SCROLL SUAVE ---
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const target = document.querySelector(targetId);
+                if (target) {
+                    const offset = 80;
+                    const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({ top, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // --- CERRAR TOAST CON CLIC ---
+        document.getElementById('toast').addEventListener('click', function() {
+            this.style.display = 'none';
+        });
+    </script>
+
+</body>
+</html>
